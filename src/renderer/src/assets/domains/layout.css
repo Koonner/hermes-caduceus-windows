@@ -1,0 +1,380 @@
+/* ========================================================================
+   LAYOUT (Sidebar + Content)
+   ======================================================================== */
+.layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.sidebar {
+  position: fixed; /* Fix in place so it doesn't scroll */
+  top: 46px;
+  left: 16px;
+  width: 240px; /* Make sidebar slightly wider for bigger fonts */
+  background: var(--surface-sidebar);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid var(--border-soft); /* Full border for floating tray */
+  border-radius: var(--radius-panel); /* Rounded corners for floating tray */
+  height: calc(100% - 62px); /* Use 100% of parent height minus margins */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.05) inset; /* Weakened tray shadow */
+  overflow: hidden;
+  z-index: 100;
+  padding-top: 8px; /* Push content down away from traffic lights (they are absolute) */
+  isolation: isolate; /* Ensure border-radius clips children correctly */
+}
+
+.sidebar.collapsed {
+  width: 68px;
+}
+
+.sidebar.collapsed + .content {
+  left: 84px; /* 68px width + 16px padding */
+}
+
+.sidebar.collapsed .sidebar-brand {
+  padding: 16px 0;
+}
+
+.sidebar.collapsed .sidebar-logo-full {
+  display: none;
+}
+
+.sidebar-logo-icon {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-logo-icon {
+  display: block;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+}
+
+.sidebar.collapsed .sidebar-nav-label {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-nav-item {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+.sidebar.collapsed .sidebar-footer-row {
+  justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-footer-text {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-update-btn {
+  display: none;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 10px 12px; /* Extra padding so traffic lights don't overlap */
+  background: transparent; /* Ensure it doesn't cover sidebar rounding */
+}
+
+.sidebar-brand-icon {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.sidebar-brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: transparent;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 15px; /* Bigger font size */
+  font-weight: 500;
+  color: var(--text-muted);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-sans);
+}
+
+.sidebar-nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+
+.sidebar-nav-item.active {
+  background: var(--surface-active);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.sidebar-nav-item svg {
+  flex-shrink: 0;
+}
+
+/* Sidebar footer */
+.sidebar-footer {
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: transparent;
+}
+
+.sidebar-footer-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sidebar-footer-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 0 8px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.sidebar-collapse-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+
+.sidebar-update-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 10px;
+  margin-bottom: 4px;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.sidebar-update-btn:hover {
+  background: var(--accent-hover);
+}
+
+.sidebar-update-btn:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.sidebar-update-btn:disabled:hover {
+  background: var(--accent);
+}
+
+.sidebar-update-btn.error {
+  background: var(--error);
+}
+
+.sidebar-update-btn.error:hover {
+  background: var(--error);
+}
+
+/* Theme Switcher */
+.theme-switcher {
+  display: flex;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.theme-switcher-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+
+.theme-switcher-btn:hover {
+  color: var(--text-secondary);
+}
+
+.theme-switcher-btn.active {
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.content {
+  position: absolute;
+  top: 0;
+  left: 256px; /* Sidebar width 240px + 16px left padding */
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-panel);
+  background: var(--surface-canvas); /* Set background for the "canvas" */
+  transition: left var(--transition);
+  z-index: 10;
+  overscroll-behavior: none;
+}
+
+/* Sub Tab Bar - Modern Pill Design */
+.sub-tab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the tabs for a more balanced look */
+  gap: 8px;
+  padding: 32px 32px 24px; /* More top space */
+  background: transparent; /* Let the content background show through */
+  flex-shrink: 0;
+}
+
+.sub-tab-pills {
+  display: flex;
+  background: var(--surface-card-strong);
+  padding: 6px;
+  border-radius: 100px;
+  border: 1px solid var(--border-soft);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  gap: 6px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.sub-tab-pill {
+  padding: 10px 28px;
+  border-radius: 100px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.sub-tab-pill:hover {
+  color: var(--text-secondary);
+  background: var(--surface-hover);
+}
+
+.sub-tab-pill.active {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 
+    0 4px 14px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--border-bright);
+}
+
+/* Content area below sub-tabs */
+.sub-tab-content {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  padding: 0 32px 32px; /* Side padding to match tab bar */
+}
+
+/* Generic Pill Tabs (used for sub-sub navigation) */
+.pill-tabs {
+  display: flex;
+  background: var(--bg-tertiary);
+  padding: 3px;
+  border-radius: 100px;
+  border: 1px solid var(--border-soft);
+  gap: 2px;
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.pill-tab {
+  padding: 6px 16px;
+  border-radius: 100px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pill-tab:hover {
+  color: var(--text-secondary);
+  background: var(--surface-hover);
+}
+
+.pill-tab.active {
+  background: var(--surface-card);
+  color: var(--text-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-soft);
+}

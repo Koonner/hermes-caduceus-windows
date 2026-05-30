@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hermes Caduceus Chat UX Mockup</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f7f8;
+        --panel: #ffffff;
+        --line: #d9dee5;
+        --text: #1d232b;
+        --muted: #6b7280;
+        --accent: #2f6f73;
+        --ok: #237a57;
+        --warn: #a15c13;
+        --err: #b42318;
+        --code: #18202a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        letter-spacing: 0;
+      }
+      .shell {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 22px;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: end;
+        margin-bottom: 16px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.15;
+        font-weight: 680;
+      }
+      .sub {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .legend {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 999px;
+        padding: 5px 9px;
+        font-size: 12px;
+        color: #4b5563;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 16px;
+        align-items: start;
+      }
+      .chat,
+      .side {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .bar {
+        height: 42px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .messages {
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .user {
+        align-self: flex-end;
+        max-width: 72%;
+        background: #e8f2f1;
+        border: 1px solid #c9dddb;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .agent-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .agent-head {
+        padding: 10px 12px;
+        border-bottom: 1px solid #edf0f3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .agent-title {
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .agent-body {
+        padding: 13px 14px;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .agent-body p {
+        margin: 0 0 10px;
+      }
+      .agent-body ul {
+        margin: 8px 0 0 20px;
+        padding: 0;
+      }
+      .code {
+        background: var(--code);
+        color: #e5edf5;
+        border-radius: 6px;
+        padding: 10px;
+        font:
+          12px ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+        overflow: hidden;
+        white-space: pre;
+      }
+      .attachments {
+        border-top: 1px solid #edf0f3;
+        padding: 10px 12px;
+        display: grid;
+        gap: 8px;
+      }
+      details {
+        border: 1px solid #e4e8ee;
+        border-radius: 6px;
+        padding: 8px 10px;
+        background: #fbfcfd;
+      }
+      summary {
+        cursor: pointer;
+        color: #374151;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .tool-card {
+        display: grid;
+        gap: 6px;
+      }
+      .tool-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+      }
+      .tool-output {
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .status {
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 13px;
+        border: 1px solid;
+      }
+      .status.ok {
+        color: var(--ok);
+        border-color: #b9dfce;
+        background: #f0faf5;
+      }
+      .status.warn {
+        color: var(--warn);
+        border-color: #f1d2a9;
+        background: #fff8ec;
+      }
+      .side {
+        position: sticky;
+        top: 14px;
+      }
+      .events {
+        padding: 12px;
+        display: grid;
+        gap: 10px;
+      }
+      .event {
+        border-left: 3px solid var(--line);
+        padding: 7px 0 7px 10px;
+      }
+      .event strong {
+        display: block;
+        font-size: 13px;
+        margin-bottom: 3px;
+      }
+      .event span {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+        display: block;
+      }
+      .event.active {
+        border-color: var(--accent);
+      }
+      .event.warn {
+        border-color: var(--warn);
+      }
+      .event.err {
+        border-color: var(--err);
+      }
+      .prompt {
+        border: 1px solid #c7d7d8;
+        background: #f4fbfb;
+        border-radius: 8px;
+        padding: 10px;
+        display: grid;
+        gap: 8px;
+      }
+      .prompt-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid #cbd5df;
+        background: #fff;
+        border-radius: 6px;
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          position: static;
+        }
+        .user {
+          max-width: 86%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="top">
+        <div>
+          <h1>Chat Card + Live Gateway Event UX</h1>
+          <div class="sub">
+            Main answer stays readable; transient TUI events stay visible
+            without pretending to be persisted chat history.
+          </div>
+        </div>
+        <div class="legend">
+          <span class="pill">persisted: user / assistant</span>
+          <span class="pill">live-only: progress / prompts</span>
+          <span class="pill">merged: tool updates</span>
+        </div>
+      </div>
+      <section class="grid">
+        <div class="chat">
+          <div class="bar">
+            <span>Conversation</span><span>Hermes TUI gateway</span>
+          </div>
+          <div class="messages">
+            <div class="user">
+              把当前 Tauri 侧聊天体验继续打磨，尤其是 agent 消息卡片和 gateway
+              事件。
+            </div>
+            <article class="agent-card">
+              <div class="agent-head">
+                <div class="agent-title">Hermes</div>
+                <div class="meta">claude-sonnet · 18s · 3 tools</div>
+              </div>
+              <div class="agent-body">
+                <p>
+                  我建议把 agent 卡片拆成“正文 +
+                  附属运行块”。正文只承载可阅读回答，工具、状态、警告和临时请求作为结构化块挂在同一个
+                  turn 下。
+                </p>
+                <ul>
+                  <li>长 Markdown 保持段落宽度和列表节奏。</li>
+                  <li>代码块固定样式，避免撑宽消息列。</li>
+                  <li>非持久事件即时展示，但不污染 state.db 历史。</li>
+                </ul>
+                <div class="code">
+                  type LiveGatewayEvent = | "tool.progress" | "status.update" |
+                  "background.complete";
+                </div>
+              </div>
+              <div class="attachments">
+                <details open>
+                  <summary>Reasoning snapshot</summary>
+                  <div class="tool-output">
+                    归纳当前协议事件，决定哪些归并到 turn，哪些进入 live-only
+                    timeline。
+                  </div>
+                </details>
+                <details open>
+                  <summary>Tool: rg · completed · 0.7s</summary>
+                  <div class="tool-card">
+                    <div class="tool-line">
+                      <span>src/renderer/src/screens/Chat</span
+                      ><span class="meta">42 matches</span>
+                    </div>
+                    <div class="tool-output">
+                      useChatInbox.ts, MessageRow.tsx, HistoryRow.tsx,
+                      SubagentRow.tsx...
+                    </div>
+                  </div>
+                </details>
+                <div class="status warn">
+                  Warning: message.complete included a recoverable history
+                  warning. Keep it visible on the turn.
+                </div>
+              </div>
+            </article>
+            <div class="prompt">
+              <div class="prompt-row">
+                <strong>Approval required</strong>
+                <span class="meta">live-only · blocks current turn</span>
+              </div>
+              <div class="tool-output">
+                cargo check wants to run in src-tauri
+              </div>
+              <div class="buttons">
+                <button class="primary">Approve</button><button>Deny</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="bar">
+            <span>Live Gateway Events</span><span>not state.db</span>
+          </div>
+          <div class="events">
+            <div class="event active">
+              <strong>message.start</strong
+              ><span>Starts a turn and opens the agent card shell.</span>
+            </div>
+            <div class="event active">
+              <strong>thinking.delta / reasoning.delta</strong
+              ><span>Buffered into collapsible reasoning snapshot.</span>
+            </div>
+            <div class="event active">
+              <strong>tool.start / progress / complete</strong
+              ><span
+                >Merged into one tool card; high-frequency progress updates do
+                not spam chat.</span
+              >
+            </div>
+            <div class="event warn">
+              <strong>status.update</strong
+              ><span
+                >Process status stays pinned; goal/compress/warn becomes a small
+                status strip.</span
+              >
+            </div>
+            <div class="event">
+              <strong>subagent.*</strong
+              ><span
+                >One compact subagent row with running/completed state and last
+                progress hint.</span
+              >
+            </div>
+            <div class="event err">
+              <strong>error</strong
+              ><span
+                >Commits streaming text, closes loading, and adds visible error
+                strip.</span
+              >
+            </div>
+            <div class="event">
+              <strong>background.complete</strong
+              ><span>Live notification chip; no persistence required.</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

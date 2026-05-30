@@ -1,0 +1,724 @@
+/* ========================================================================
+   Tauri ProMotion 120Hz & GPU Acceleration Optimization
+   ======================================================================== */
+[data-gpu="available"] .session-sidebar-list,
+[data-gpu="available"] .messages-container,
+[data-gpu="available"] .kanban-column-list,
+[data-gpu="available"] .chat-pane {
+  /* Removed transforms to fix jitter */
+}
+
+/* Skills Detail dialog drag width adjustment */
+.skills-detail {
+  position: relative;
+}
+
+.skills-detail-resize-handle {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 8px;
+  height: 100%;
+  cursor: ew-resize;
+  z-index: 10;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.skills-detail-resize-handle:hover,
+.skills-detail-resize-handle.resizing {
+  background-color: var(--accent, #3b82f6);
+}
+
+/* ----- Colorful Theme — 青春极简 + 彩色点缀 ----- */
+[data-theme="colorful"] {
+  --bg-primary: #fefcf8;
+  --bg-secondary: #faf6f0;
+  --bg-tertiary: #f3ede4;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(255, 154, 162, 0.08);
+  --bg-active: rgba(255, 154, 162, 0.14);
+  --accent: #f28b82;
+  --accent-hover: #e8716a;
+  --accent-primary: #f28b82;
+  --accent-subtle: rgba(242, 139, 130, 0.10);
+  --accent-text: #d4564e;
+  --text-primary: #3d3530;
+  --text-secondary: #7a716a;
+  --text-muted: #b0a89f;
+  --border: #ebe4da;
+  --border-bright: #ddd4c7;
+  --border-focus: #f28b82;
+  --success: #81c995;
+  --success-bg: rgba(129, 201, 149, 0.12);
+  --error: #f28b82;
+  --error-bg: rgba(242, 139, 130, 0.10);
+  --warning: #fdd663;
+  --warning-bg: rgba(253, 214, 99, 0.12);
+  --user-bubble: #f28b82;
+  --user-bubble-text: #ffffff;
+  --agent-bubble: #ffffff;
+  --agent-bubble-text: #3d3530;
+  --code-bg: rgba(242, 139, 130, 0.06);
+  --code-border: #ebe4da;
+  --md-heading: #3d3530;
+  --md-strong: #3d3530;
+  --md-blockquote-bg: rgba(130, 177, 255, 0.06);
+  --md-blockquote-border: #82b1ff;
+  --md-blockquote-text: #7a716a;
+  --md-table-header-bg: rgba(242, 139, 130, 0.08);
+  --md-table-stripe: rgba(242, 139, 130, 0.03);
+  --md-inline-code-text: #d4564e;
+  --selection: rgba(242, 139, 130, 0.22);
+  /* Surface system — warm cream */
+  --surface-canvas: #fefcf8;
+  --surface-sidebar: rgba(250, 246, 240, 0.96);
+  --surface-panel: rgba(254, 252, 248, 0.92);
+  --surface-card: #ffffff;
+  --surface-card-strong: #ffffff;
+  --surface-composer: #ffffff;
+  --surface-hover: rgba(255, 154, 162, 0.08);
+  --surface-active: rgba(255, 154, 162, 0.14);
+  --border-soft: rgba(180, 160, 140, 0.12);
+  --border-softer: rgba(180, 160, 140, 0.07);
+  /* Shadows — 极淡北欧风 */
+  --shadow-card-soft: 0 1px 3px rgba(80, 60, 40, 0.04);
+  --shadow-float-soft: 0 6px 24px rgba(80, 60, 40, 0.06), 0 1px 3px rgba(80, 60, 40, 0.03);
+  --shadow-composer: 0 1px 6px rgba(80, 60, 40, 0.05);
+  --shadow-button-press: 0 1px 2px rgba(80, 60, 40, 0.06);
+  /* Radius — 饱满有机曲线 */
+  --radius-soft: 18px;
+  --radius-panel: 28px;
+  --radius-composer: 22px;
+  --scrollbar-width: 6px;
+  --scrollbar-thumb: #ddd4c7;
+  --scrollbar-hover: #c8bfaf;
+  --chat-column-width: 880px;
+  --glass-blur: none;
+}
+
+/* ----- Apple Theme — macOS 毛玻璃 / Vibrancy ----- */
+[data-theme="apple"] {
+  --bg-primary: rgba(255, 255, 255, 0.72);
+  --bg-secondary: rgba(245, 245, 247, 0.78);
+  --bg-tertiary: rgba(235, 235, 235, 0.85);
+  --bg-elevated: rgba(255, 255, 255, 0.88);
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(0, 0, 0, 0.07);
+  --accent: #0071e3;
+  --accent-hover: #0058b0;
+  --accent-primary: #0071e3;
+  --accent-subtle: rgba(0, 113, 227, 0.08);
+  --accent-text: #0071e3;
+  --text-primary: #1d1d1f;
+  --text-secondary: #424245;
+  --text-muted: #86868b;
+  --border: rgba(0, 0, 0, 0.10);
+  --border-bright: rgba(0, 0, 0, 0.16);
+  --border-focus: #0071e3;
+  --success: #34c759;
+  --success-bg: rgba(52, 199, 89, 0.08);
+  --error: #ff3b30;
+  --error-bg: rgba(255, 59, 48, 0.08);
+  --warning: #ff9500;
+  --warning-bg: rgba(255, 149, 0, 0.08);
+  --user-bubble: rgba(0, 113, 227, 0.10);
+  --user-bubble-text: #0071e3;
+  --agent-bubble: rgba(255, 255, 255, 0.55);
+  --agent-bubble-text: #1d1d1f;
+  --code-bg: rgba(0, 0, 0, 0.04);
+  --code-border: rgba(0, 0, 0, 0.08);
+  --md-heading: #1d1d1f;
+  --md-strong: #1d1d1f;
+  --md-blockquote-bg: rgba(0, 113, 227, 0.04);
+  --md-blockquote-border: #0071e3;
+  --md-blockquote-text: #424245;
+  --md-table-header-bg: rgba(0, 0, 0, 0.04);
+  --md-table-stripe: rgba(0, 0, 0, 0.015);
+  --md-inline-code-text: #c41e3a;
+  --selection: rgba(0, 113, 227, 0.15);
+  /* Surface system — 半透明毛玻璃 */
+  --surface-canvas: rgba(246, 246, 246, 0.65);
+  --surface-sidebar: rgba(245, 245, 247, 0.55);
+  --surface-panel: rgba(252, 252, 253, 0.70);
+  --surface-card: rgba(255, 255, 255, 0.65);
+  --surface-card-strong: rgba(255, 255, 255, 0.82);
+  --surface-composer: rgba(255, 255, 255, 0.75);
+  --surface-hover: rgba(0, 0, 0, 0.04);
+  --surface-active: rgba(0, 0, 0, 0.07);
+  --border-soft: rgba(0, 0, 0, 0.06);
+  --border-softer: rgba(0, 0, 0, 0.03);
+  /* Shadows — 苹果风格超柔 */
+  --shadow-card-soft: 0 1px 4px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-float-soft: 0 8px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-composer: 0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-button-press: 0 1px 2px rgba(0, 0, 0, 0.08);
+  /* Radius — macOS 原生风格 */
+  --radius-soft: 14px;
+  --radius-panel: 20px;
+  --radius-composer: 18px;
+  --scrollbar-width: 6px;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-hover: rgba(0, 0, 0, 0.25);
+  --chat-column-width: 880px;
+  --glass-blur: none;
+}
+
+/* Apple theme — 毛玻璃覆盖层 */
+[data-theme="apple"] .sidebar {
+  backdrop-filter: blur(40px) saturate(1.8) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(1.8) !important;
+}
+[data-theme="apple"] .chat-header {
+  backdrop-filter: blur(30px) saturate(1.5) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.5) !important;
+}
+[data-theme="apple"] .chat-input-wrapper {
+  backdrop-filter: blur(24px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.4) !important;
+}
+[data-theme="apple"] .chat-bubble-agent {
+  backdrop-filter: blur(16px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.2) !important;
+}
+[data-theme="apple"] .session-drawer {
+  backdrop-filter: blur(50px) saturate(2) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(2) !important;
+}
+
+/* ----- Google Theme — Material 纸张卡片 ----- */
+[data-theme="google"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-tertiary: #f1f3f4;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(60, 64, 67, 0.04);
+  --bg-active: rgba(60, 64, 67, 0.08);
+  --accent: #1a73e8;
+  --accent-hover: #1558d6;
+  --accent-primary: #1a73e8;
+  --accent-subtle: #e8f0fe;
+  --accent-text: #1967d2;
+  --text-primary: #202124;
+  --text-secondary: #3c4043;
+  --text-muted: #80868b;
+  --border: #dadce0;
+  --border-bright: #bdc1c6;
+  --border-focus: #1a73e8;
+  --success: #1e8e3e;
+  --success-bg: #e6f4ea;
+  --error: #d93025;
+  --error-bg: #fce8e6;
+  --warning: #f9ab00;
+  --warning-bg: #fef7e0;
+  --user-bubble: #e8f0fe;
+  --user-bubble-text: #1a73e8;
+  --agent-bubble: #f8f9fa;
+  --agent-bubble-text: #202124;
+  --code-bg: #f1f3f4;
+  --code-border: #dadce0;
+  --md-heading: #202124;
+  --md-strong: #202124;
+  --md-blockquote-bg: #f8f9fa;
+  --md-blockquote-border: #1a73e8;
+  --md-blockquote-text: #3c4043;
+  --md-table-header-bg: #f1f3f4;
+  --md-table-stripe: rgba(0, 0, 0, 0.02);
+  --md-inline-code-text: #d93025;
+  --selection: rgba(26, 115, 232, 0.12);
+  /* Surface system — Material elevation */
+  --surface-canvas: #ffffff;
+  --surface-sidebar: #f8f9fa;
+  --surface-panel: #ffffff;
+  --surface-card: #ffffff;
+  --surface-card-strong: #ffffff;
+  --surface-composer: #ffffff;
+  --surface-hover: rgba(60, 64, 67, 0.04);
+  --surface-active: rgba(60, 64, 67, 0.08);
+  --border-soft: rgba(218, 220, 224, 0.6);
+  --border-softer: rgba(218, 220, 224, 0.35);
+  /* Shadows — Material elevation 1/2/3 */
+  --shadow-card-soft: 0 1px 2px rgba(60, 64, 67, 0.15), 0 1px 3px rgba(60, 64, 67, 0.08);
+  --shadow-float-soft: 0 4px 8px rgba(60, 64, 67, 0.15), 0 2px 6px rgba(60, 64, 67, 0.10);
+  --shadow-composer: 0 2px 6px rgba(60, 64, 67, 0.12);
+  --shadow-button-press: 0 1px 2px rgba(60, 64, 67, 0.16);
+  /* Radius — Material standard */
+  --radius-soft: 12px;
+  --radius-panel: 24px;
+  --radius-composer: 28px;
+  --scrollbar-width: 6px;
+  --scrollbar-thumb: #dadce0;
+  --scrollbar-hover: #bdc1c6;
+  --chat-column-width: 880px;
+  --glass-blur: none;
+}
+
+/* ========================================================================
+   UI STYLES (Flat, Glassmorphism, Liquid Glass) - Chat Specific
+   ======================================================================== */
+
+/* 让渐变背景流光能够透到主内容区 */
+[data-ui-style="glass"] .app,
+[data-ui-style="liquid"] .app,
+[data-ui-style="glass"] .chat-container,
+[data-ui-style="liquid"] .chat-container {
+  background: transparent !important;
+}
+
+/* 磨砂化聊天头部 */
+[data-ui-style="glass"] .chat-header,
+[data-ui-style="liquid"] .chat-header {
+  background: color-mix(in srgb, var(--bg-primary) 70%, transparent) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* ── Liquid Glass Style (GPU Accelerated Fluid Background) ── */
+[data-ui-style="liquid"] body {
+  background: color-mix(in srgb, var(--bg-primary) 45%, transparent) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+[data-ui-style="liquid"] body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 15% 25%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 85% 35%, rgba(236, 72, 153, 0.14) 0%, transparent 50%),
+    radial-gradient(circle at 40% 70%, rgba(34, 211, 238, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 35%);
+  filter: blur(80px);
+  animation: liquid-flow 45s infinite alternate ease-in-out;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+[data-ui-style="glass"] body {
+  background: color-mix(in srgb, var(--bg-primary) 92%, #000) !important;
+}
+
+[data-theme="light"][data-ui-style="glass"] body {
+  background: color-mix(in srgb, var(--bg-primary) 95%, #fff) !important;
+}
+
+[data-theme="light"][data-ui-style="liquid"] body::before {
+  opacity: 0.5;
+}
+
+@keyframes liquid-flow {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.15) translate(2%, 2%);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* ── Card UI aesthetics updates (Marvis styles) ── */
+[data-ui-style="glass"] .chat-input-wrapper,
+[data-ui-style="liquid"] .chat-input-wrapper {
+  background: color-mix(in srgb, var(--bg-secondary) 65%, transparent) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    0 1px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+[data-theme="light"][data-ui-style="glass"] .chat-input-wrapper,
+[data-theme="light"][data-ui-style="liquid"] .chat-input-wrapper {
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.05),
+    0 1px 4px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* 磨砂气泡与内描边 */
+[data-ui-style="glass"] .chat-bubble-agent,
+[data-ui-style="liquid"] .chat-bubble-agent {
+  background: color-mix(in srgb, var(--agent-bubble) 75%, transparent) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+}
+
+[data-ui-style="glass"] .chat-bubble-user,
+[data-ui-style="liquid"] .chat-bubble-user {
+  background: color-mix(in srgb, var(--user-bubble) 85%, transparent) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+[data-theme="light"][data-ui-style="glass"] .chat-bubble-agent,
+[data-theme="light"][data-ui-style="liquid"] .chat-bubble-agent {
+  border: 1px solid rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* ── 5. Jump to latest button ── */
+.chat-scroll-to-bottom-btn {
+  position: absolute;
+  bottom: 120px;
+  right: 48px;
+  background: var(--surface-card-strong) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--border-soft) !important;
+  border-radius: var(--radius-lg) !important;
+  padding: 8px 16px !important;
+  color: var(--text-primary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  z-index: 100 !important;
+  box-shadow: var(--shadow-card-soft) !important;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease !important;
+  animation: jumpBtnFadeIn 0.2s ease-out !important;
+}
+
+.chat-scroll-to-bottom-btn:hover {
+  background: var(--surface-card-strong) !important;
+  box-shadow: var(--shadow-float-soft) !important;
+}
+
+.chat-scroll-to-bottom-btn:active {
+  box-shadow: var(--shadow-card-soft) !important;
+}
+
+[data-theme="light"] .chat-scroll-to-bottom-btn {
+  border: 1px solid var(--border-softer) !important;
+}
+
+@keyframes jumpBtnFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.workbench-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workbench-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-softer);
+  border-radius: 8px;
+  text-align: left;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.workbench-recent-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.workbench-recent-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workbench-task-card {
+  position: relative;
+}
+
+.task-pin-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.workbench-task-card:hover .task-pin-btn {
+  opacity: 1;
+}
+
+.task-pin-btn:hover {
+  background: var(--surface-hover);
+  color: var(--accent-primary);
+}
+
+.task-pin-btn.active {
+  opacity: 1;
+  color: var(--accent-primary);
+}
+
+.workbench-recent-item-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.workbench-item-remove {
+  padding: 6px;
+  border-radius: 6px;
+  color: var(--text-tertiary);
+}
+
+.workbench-item-remove:hover {
+  color: var(--error);
+  background: color-mix(in srgb, var(--error) 10%, transparent);
+}
+
+.text-accent { color: var(--accent-primary); }
+
+.gateway-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+  border-bottom: 1px solid var(--border-softer);
+  font-size: 12px;
+  color: var(--text-secondary);
+  animation: slide-down 0.3s ease-out;
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================================================
+   Workbench / Empty State
+   ======================================================================== */
+
+.chat-workbench {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.workbench-hero {
+  padding: 24px 24px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.workbench-identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.workbench-logo {
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.workbench-welcome h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.workbench-welcome p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.workbench-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  padding: 0 24px 24px;
+  gap: 16px;
+}
+
+.workbench-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 160px;
+  flex-shrink: 0;
+}
+
+.workbench-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.workbench-nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.workbench-nav-item.active {
+  background: var(--surface-active);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.nav-arrow {
+  margin-left: auto;
+}
+
+.workbench-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  min-width: 0;
+}
+
+.workbench-section-header {
+  margin-bottom: 8px;
+}
+
+.workbench-section-header h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.workbench-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.workbench-task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-softer);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.workbench-task-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-primary);
+}
+
+.task-icon-wrapper {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--accent-primary);
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.task-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.task-preview {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workbench-footer-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-softer);
+}
+
+.workbench-footer-column h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 8px;
+}
+
+.workbench-empty-list {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding: 8px 0;
+}
+
+.btn-ghost {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+}

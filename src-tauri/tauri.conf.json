@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Hermes Caduceus",
+  "version": "0.5.0",
+  "identifier": "com.leriou.hermes.caduceus",
+  "build": {
+    "frontendDist": "../out/renderer",
+    "devUrl": "http://localhost:19642",
+    "beforeDevCommand": "npm run dev:tauri",
+    "beforeBuildCommand": "npm run build:tauri"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Hermes Agent",
+        "width": 1100,
+        "height": 850,
+        "minWidth": 900,
+        "minHeight": 820,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: https://data; font-src 'self' asset:; connect-src 'self' http://localhost:* http://127.0.0.1:* https:; media-src 'self'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "msi",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "wix": null
+    }
+  }
+}

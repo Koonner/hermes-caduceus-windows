@@ -1,0 +1,554 @@
+/* ========================================================================
+   CONFIG EDITOR (Marvis Style)
+   Modern, glassmorphic, and high-fidelity structured configuration editor.
+   ======================================================================== */
+
+.config-editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 32px;
+  gap: 16px;
+  background: transparent;
+}
+
+.config-editor-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+.config-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+
+.config-editor-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.config-editor-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.config-editor-path {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono, monospace);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.8;
+}
+
+.config-editor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.config-editor-search-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-card-soft);
+}
+
+.config-editor-search-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  border-color: var(--border-bright);
+}
+
+/* ── Search Bar ── */
+
+.config-editor-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: var(--surface-card-strong);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-bright);
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-float-soft);
+  animation: fadeInDown 0.2s ease-out;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.config-editor-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.config-editor-search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: inherit;
+  min-width: 150px;
+}
+
+.config-editor-search-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-active);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.config-editor-search-nav,
+.config-editor-search-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.config-editor-search-nav:hover:not(:disabled),
+.config-editor-search-close:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.config-editor-search-nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ── Error Display ── */
+
+.config-editor-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--error-bg);
+  color: var(--error);
+  border: 1px solid color-mix(in srgb, var(--error) 20%, transparent);
+  border-radius: 10px;
+  font-size: 13px;
+  flex-shrink: 0;
+  font-family: var(--font-mono, monospace);
+  margin-bottom: 8px;
+}
+
+.config-editor-error .btn-ghost {
+  color: var(--error);
+  font-size: 18px;
+  padding: 4px;
+  opacity: 0.7;
+}
+
+.config-editor-error .btn-ghost:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Schema Hints & Diff ── */
+
+.config-schema-hints {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  background: var(--warning-bg);
+  border: 1px solid color-mix(in srgb, var(--warning) 20%, transparent);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.config-schema-hint {
+  font-size: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.config-schema-hint-key {
+  font-family: var(--font-mono, monospace);
+  color: var(--warning);
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.config-diff-preview {
+  padding: 16px;
+  background: var(--surface-card-strong);
+  border: 1px solid var(--accent-subtle);
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-card-soft);
+}
+
+.config-diff-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.config-diff-keys {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.config-diff-key {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--accent-subtle);
+  border-radius: 6px;
+  color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+/* ── Main Body ── */
+
+.config-editor-body {
+  flex: 1;
+  min-height: 0;
+  background: var(--surface-panel);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: var(--shadow-card-soft);
+}
+
+/* ── Outline Sidebar ── */
+
+.config-outline {
+  width: 180px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-softer);
+  background: color-mix(in srgb, var(--bg-secondary) 40%, transparent);
+  overflow-y: auto;
+  overscroll-behavior: none;
+  padding: 12px 8px;
+}
+
+.config-outline-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.config-outline-item:hover {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
+
+.config-outline-item.active {
+  color: var(--accent-text);
+  background: var(--accent-subtle);
+  font-weight: 600;
+}
+
+/* ── View Toggle ── */
+
+.config-view-toggle {
+  display: flex;
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  padding: 3px;
+  border: 1px solid var(--border-softer);
+  gap: 2px;
+}
+
+.config-view-btn {
+  padding: 5px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.config-view-btn.active {
+  background: var(--surface-card-strong);
+  color: var(--accent-text);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.config-view-btn:hover:not(.active) {
+  color: var(--text-secondary);
+}
+
+/* ── Structured View ── */
+
+.config-structured {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  background: transparent;
+  padding-bottom: 40px;
+}
+
+.config-structured-section {
+  border-bottom: 1px solid var(--border-softer);
+  padding: 24px 32px;
+  transition: background 0.2s ease;
+}
+
+.config-structured-section:hover {
+  background: color-mix(in srgb, var(--accent-subtle) 2%, transparent);
+}
+
+.config-structured-section:last-child {
+  border-bottom: none;
+}
+
+.config-structured-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.config-structured-section-key {
+  font-family: var(--font-mono, monospace);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.config-structured-goto {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.config-structured-goto:hover {
+  color: var(--accent-text);
+  text-decoration-color: var(--accent-subtle);
+}
+
+.config-struct-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px 24px;
+}
+
+.config-struct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.config-struct-label {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.config-struct-input {
+  background: var(--surface-card) !important;
+  border: 1px solid var(--border-softer) !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  color: var(--text-primary) !important;
+  transition: all 0.2s ease !important;
+}
+
+.config-struct-input:focus {
+  border-color: var(--accent-primary) !important;
+  background: var(--surface-card-strong) !important;
+  box-shadow: 0 0 0 3px var(--accent-subtle) !important;
+}
+
+/* ── Lists & Cards ── */
+
+.config-struct-alias-list,
+.config-struct-fallback-list,
+.config-struct-providers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-struct-alias-row,
+.config-struct-fallback-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-softer);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.config-struct-alias-name {
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+  color: var(--accent-text);
+  min-width: 100px;
+}
+
+.config-struct-provider-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-card-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.config-struct-provider-card:hover {
+  border-color: var(--border-bright);
+  box-shadow: var(--shadow-float-soft);
+}
+
+.config-struct-provider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-softer);
+}
+
+.config-struct-provider-name {
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.config-struct-provider-models {
+  margin-top: 16px;
+  background: color-mix(in srgb, var(--bg-primary) 30%, transparent);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.config-struct-provider-models-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+.config-struct-model-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* ── YAML Editor ── */
+
+.config-editor-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: var(--surface-panel);
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", "Fira Code", var(--font-mono, monospace);
+  font-size: 14px;
+  line-height: 1.7;
+  letter-spacing: 0;
+  padding: 24px;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+
+.config-editor-textarea::selection {
+  background: var(--selection);
+}
+
+.config-struct-empty {
+  padding: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  background: var(--surface-subtle);
+  border-radius: 10px;
+  border: 1px dashed var(--border-soft);
+}

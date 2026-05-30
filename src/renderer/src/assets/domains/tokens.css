@@ -1,0 +1,497 @@
+/* ========================================================================
+   Hermes Agent Desktop — Clean Design System
+   Light mode, no gradients, flat design
+   ======================================================================== */
+
+/* ----- Light Theme (default) ----- */
+[data-theme="light"] {
+  --bg-primary: #f5f4f1;
+  --bg-secondary: #f8f7f5;
+  --bg-tertiary: #efeeeb;
+  --bg-elevated: #e8e7e3;
+  --bg-hover: #f0efec;
+  --bg-active: #eae9e5;
+  --accent: #3a3a3a;
+  --accent-hover: #2a2a2a;
+  --accent-primary: #3a3a3a;
+  --accent-subtle: rgba(20, 20, 18, 0.05);
+  --accent-text: #3a3a3a;
+  --text-primary: #171717;
+  --text-secondary: #6f6f6b;
+  --text-muted: #a3a09a;
+  --border: rgba(20, 20, 18, 0.06);
+  --border-bright: rgba(20, 20, 18, 0.09);
+  --border-focus: rgba(20, 20, 18, 0.25);
+  --success: #3b8a5a;
+  --success-bg: rgba(59, 138, 90, 0.07);
+  --error: #b83c3c;
+  --error-bg: rgba(184, 60, 60, 0.06);
+  --warning: #b07a1e;
+  --warning-bg: rgba(176, 122, 30, 0.07);
+  --user-bubble: #ffffff;
+  --user-bubble-text: #171717;
+  --agent-bubble: #fdfcfb;
+  --agent-bubble-text: #171717;
+  --code-bg: rgba(0, 0, 0, 0.035);
+  --code-border: rgba(0, 0, 0, 0.06);
+  --md-heading: #171717;
+  --md-strong: #171717;
+  --md-blockquote-bg: rgba(0, 0, 0, 0.018);
+  --md-blockquote-border: #c8c5bf;
+  --md-blockquote-text: #6f6f6b;
+  --md-table-header-bg: rgba(0, 0, 0, 0.028);
+  --md-table-stripe: rgba(0, 0, 0, 0.010);
+  --md-inline-code-text: #7a5830;
+  --selection: rgba(20, 20, 18, 0.10);
+  /* Surface system */
+  --surface-canvas: #f5f4f1;
+  --surface-sidebar: #faf9f7;
+  --surface-panel: #fdfcfb;
+  --surface-card: #ffffff;
+  --surface-card-strong: #ffffff;
+  --surface-composer: #ffffff;
+  --surface-hover: #f0efec;
+  --surface-active: #eae9e5;
+  --border-soft: rgba(20, 20, 18, 0.05);
+  --border-softer: rgba(20, 20, 18, 0.035);
+  --shadow-card-soft: 0 1px 3px rgba(20, 18, 15, 0.04);
+  --shadow-float-soft: 0 8px 30px rgba(20, 18, 15, 0.08), 0 1px 4px rgba(20, 18, 15, 0.04);
+  --shadow-composer: 0 1px 8px rgba(20, 18, 15, 0.06);
+  --shadow-button-press: 0 1px 2px rgba(20, 18, 15, 0.06);
+  --radius-soft: 16px;
+  --radius-panel: 32px;
+  --radius-composer: 18px;
+  --scrollbar-width: 6px;
+  --scrollbar-thumb: #cdcac5;
+  --scrollbar-hover: #b5b2ac;
+  /* Chat column */
+  --chat-column-width: 880px;
+}
+
+/* ── Markdown Style Overrides ─────────────────────────── */
+
+/* Notion — clean, maximum readability, warm neutrals */
+[data-theme="light"][data-md-style="notion"],
+[data-theme="colorful"][data-md-style="notion"],
+[data-theme="apple"][data-md-style="notion"],
+[data-theme="google"][data-md-style="notion"] {
+  --md-heading: #1a1a1a;
+  --md-strong: #1a1a1a;
+  --md-blockquote-bg: rgba(0, 0, 0, 0.025);
+  --md-blockquote-border: #c0c4c8;
+  --md-blockquote-text: #6b7075;
+  --md-table-header-bg: rgba(0, 0, 0, 0.04);
+  --md-table-stripe: rgba(0, 0, 0, 0.015);
+  --md-inline-code-text: #c76b29;
+  --code-bg: rgba(0, 0, 0, 0.045);
+  --code-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Material — bold structure, high contrast, warm accents */
+[data-theme="light"][data-md-style="material"],
+[data-theme="colorful"][data-md-style="material"],
+[data-theme="apple"][data-md-style="material"],
+[data-theme="google"][data-md-style="material"] {
+  --md-heading: #1a1a2e;
+  --md-strong: #1a1a2e;
+  --md-blockquote-bg: rgba(124, 58, 237, 0.04);
+  --md-blockquote-border: #7c3aed;
+  --md-blockquote-text: #4a4a5a;
+  --md-table-header-bg: rgba(0, 0, 0, 0.04);
+  --md-table-stripe: rgba(0, 0, 0, 0.015);
+  --md-inline-code-text: #dc2626;
+  --code-bg: rgba(0, 0, 0, 0.045);
+  --code-border: rgba(0, 0, 0, 0.08);
+}
+
+/* Night Owl — warm inviting, designed for readability */
+[data-theme="light"][data-md-style="nightowl"],
+[data-theme="colorful"][data-md-style="nightowl"],
+[data-theme="apple"][data-md-style="nightowl"],
+[data-theme="google"][data-md-style="nightowl"] {
+  --md-heading: #2d3142;
+  --md-strong: #2d3142;
+  --md-blockquote-bg: rgba(116, 113, 234, 0.04);
+  --md-blockquote-border: #7471ea;
+  --md-blockquote-text: #555770;
+  --md-table-header-bg: rgba(116, 113, 234, 0.05);
+  --md-table-stripe: rgba(116, 113, 234, 0.02);
+  --md-inline-code-text: #d44a4a;
+  --code-bg: rgba(116, 113, 234, 0.035);
+  --code-border: rgba(116, 113, 234, 0.1);
+}
+
+/* ── Per-style font adjustments ───────────────────────── */
+
+/* Notion: clean, generous spacing, moderate weight */
+[data-md-style="notion"] .chat-bubble-agent h1,
+[data-md-style="notion"] .chat-bubble-agent h2,
+[data-md-style="notion"] .chat-bubble-agent h3,
+[data-md-style="notion"] .chat-bubble-agent h4 {
+  font-weight: 600;
+  letter-spacing: -0.008em;
+}
+[data-md-style="notion"] .chat-bubble-agent strong {
+  font-weight: 650;
+}
+
+/* Material: structured, bold headings */
+[data-md-style="material"] .chat-bubble-agent h1,
+[data-md-style="material"] .chat-bubble-agent h2,
+[data-md-style="material"] .chat-bubble-agent h3,
+[data-md-style="material"] .chat-bubble-agent h4 {
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+[data-md-style="material"] .chat-bubble-agent strong {
+  font-weight: 700;
+}
+
+/* Night Owl: relaxed, wider tracking */
+[data-md-style="nightowl"] .chat-bubble-agent h1,
+[data-md-style="nightowl"] .chat-bubble-agent h2,
+[data-md-style="nightowl"] .chat-bubble-agent h3,
+[data-md-style="nightowl"] .chat-bubble-agent h4 {
+  font-weight: 650;
+  letter-spacing: 0.005em;
+}
+[data-md-style="nightowl"] .chat-bubble-agent strong {
+  font-weight: 650;
+}
+
+/* Solarized: organic warmth */
+[data-md-style="solarized"] .chat-bubble-agent h1,
+[data-md-style="solarized"] .chat-bubble-agent h2,
+[data-md-style="solarized"] .chat-bubble-agent h3,
+[data-md-style="solarized"] .chat-bubble-agent h4 {
+  font-weight: 700;
+  letter-spacing: 0.005em;
+}
+[data-md-style="solarized"] .chat-bubble-agent blockquote {
+  border-left-width: 2px;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Default: keep as-is */
+
+/* Solarized — warm earth tones */
+[data-theme="light"][data-md-style="solarized"],
+[data-theme="colorful"][data-md-style="solarized"],
+[data-theme="apple"][data-md-style="solarized"],
+[data-theme="google"][data-md-style="solarized"] {
+  --md-heading: #073642;
+  --md-strong: #073642;
+  --md-blockquote-bg: rgba(181, 137, 0, 0.06);
+  --md-blockquote-border: #b58900;
+  --md-blockquote-text: #657b83;
+  --md-table-header-bg: rgba(181, 137, 0, 0.08);
+  --md-table-stripe: rgba(181, 137, 0, 0.03);
+  --md-inline-code-text: #cb4b16;
+  --code-bg: #fdf6e3;
+  --code-border: rgba(181, 137, 0, 0.15);
+}
+
+/* ----- Google Sans ----- */
+@font-face {
+  font-family: "Google Sans";
+  src: url("./fonts/GoogleSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("./fonts/GoogleSans-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("./fonts/GoogleSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("./fonts/GoogleSans-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("./fonts/GoogleSans-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("./fonts/GoogleSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ----- JetBrains Mono (code/config editor) ----- */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ----- Shared Tokens ----- */
+:root {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --transition: 150ms ease;
+  --font-sans:
+    "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono:
+    "SF Mono", "Fira Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* ----- Body ----- */
+body {
+  font-family: var(--font-sans);
+  background: transparent !important;
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* ----- Scrollbar: hidden by default, only Settings log shows it ----- */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* ----- App Shell ----- */
+.app {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  padding: 2px; /* Increased buffer padding to prevent edge leak */
+  box-sizing: border-box;
+  overscroll-behavior: none;
+}
+
+.drag-surface {
+  -webkit-app-region: drag;
+}
+
+.drag-surface button,
+.drag-surface input,
+.drag-surface textarea,
+.drag-surface select,
+.drag-surface a,
+.drag-surface [role="button"],
+.drag-surface .btn-ghost,
+.drag-surface .session-new-btn,
+.drag-surface .sidebar-nav-item,
+.drag-surface .sidebar-collapse-btn,
+.drag-surface .sidebar-update-btn,
+.drag-surface .chat-copy-id-btn,
+.drag-surface .chat-ctxfolder,
+.drag-surface .chat-ctxfolder-btn,
+.drag-surface .chat-ctxfolder-clear,
+.drag-surface .chat-fast-btn,
+.drag-surface .chat-clear-btn {
+  -webkit-app-region: no-drag;
+}
+
+.app-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0; /* Remove padding to let children control margins */
+}
+
+/* ----- Shared Components ----- */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: var(--font-sans);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-bright);
+  border-radius: 999px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.btn-sm {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 999px;
+}
+
+.btn-danger {
+  background: var(--error);
+  color: #fff;
+  border: none;
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  transition: all var(--transition);
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  background: var(--surface-hover);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-button-press);
+}
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+  transition: border-color var(--transition);
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: var(--border-focus);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ----- Loading ----- */
+.loading-screen {
+  background: var(--bg-primary);
+}
+
+.loading-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid var(--border-bright);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Remote mode notice ── */
+.remote-notice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 40px;
+  text-align: center;
+}
+
+.remote-notice-icon {
+  color: var(--text-muted);
+  opacity: 0.4;
+  margin-bottom: 4px;
+}
+
+.remote-notice-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.remote-notice-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  max-width: 360px;
+  line-height: 1.5;
+}
+
